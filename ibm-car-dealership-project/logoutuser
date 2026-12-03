@@ -1,0 +1,19 @@
+# logoutuser
+# Log out the currently authenticated Django session.
+# Run this after a successful login; cookies.txt must contain the session cookie.
+
+BASE_URL="http://127.0.0.1:8000"
+
+# Get a fresh CSRF token while retaining the logged-in session cookie.
+CSRF_RESPONSE=$(curl -sS -b cookies.txt -c cookies.txt "$BASE_URL/api/csrf/")
+CSRF_TOKEN=$(printf '%s' "$CSRF_RESPONSE" | python -c "import json,sys; print(json.load(sys.stdin)['csrfToken'])")
+
+# Send the logout request using the authenticated session.
+curl -i -X POST "$BASE_URL/api/logout/" \
+  -b cookies.txt -c cookies.txt \
+  -H "X-CSRFToken: $CSRF_TOKEN"
+
+# Expected successful response body (example only; not a captured execution):
+# {"message":"Logged out successfully"}
+#
+# A successful logout invalidates the current Django session.
