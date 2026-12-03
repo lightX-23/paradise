@@ -1,0 +1,13 @@
+deploymentURL
+=============
+
+Deployment status: NOT DEPLOYED
+
+No public deployment URL is available yet. The application has not been
+deployed to a hosting provider, so do not submit localhost as a deployment URL.
+
+After deploying the Django application, replace this file's contents with
+the actual public HTTPS URL, for example:
+https://your-deployed-app.example.com
+
+The example above is a placeholder, not a working deployment URL.
