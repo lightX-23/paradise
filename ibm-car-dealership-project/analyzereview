@@ -1,0 +1,18 @@
+# analyzereview
+# Analyze the sentiment of the review text "Fantastic services".
+# In this project, the endpoint is POST /api/analyze_review/.
+# Start the Django server before running this command.
+
+curl -X POST "http://127.0.0.1:8000/api/analyze_review/" \
+  -H "Content-Type: application/json" \
+  -d '{"review":"Fantastic services"}'
+
+# Expected response from the starter project's sentiment logic:
+# {
+#   "review": "Fantastic services",
+#   "sentiment": "positive",
+#   "score": 1
+# }
+#
+# The word "fantastic" is in the positive-word set, so the score is 1.
+# Run the command against your server to capture the actual terminal output.
