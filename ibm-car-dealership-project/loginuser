@@ -1,0 +1,23 @@
+# loginuser
+# Django login request for the IBM Car Dealership project.
+# Run the Django server first: python manage.py runserver
+# Ensure this user already exists (create one with createsuperuser or register).
+
+BASE_URL="http://127.0.0.1:8000"
+
+# 1. Get a CSRF token and save the session cookie.
+CSRF_RESPONSE=$(curl -sS -c cookies.txt "$BASE_URL/api/csrf/")
+CSRF_TOKEN=$(printf '%s' "$CSRF_RESPONSE" | python -c "import json,sys; print(json.load(sys.stdin)['csrfToken'])")
+
+# 2. Log in with an existing Django username and password.
+curl -i -X POST "$BASE_URL/api/login/" \
+  -b cookies.txt -c cookies.txt \
+  -H "Content-Type: application/json" \
+  -H "X-CSRFToken: $CSRF_TOKEN" \
+  -d '{"username":"testuser","password":"YOUR_REAL_PASSWORD"}'
+
+# Expected successful response body (example only; not a captured execution):
+# {"user":{"username":"testuser","is_staff":false}}
+#
+# Replace testuser and YOUR_REAL_PASSWORD with a real account.
+# A successful request returns HTTP 200. Invalid credentials return HTTP 401.
