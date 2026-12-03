@@ -1,0 +1,19 @@
+# getdealerreviews
+# Display all reviews for a dealer by dealer ID.
+# Start the Django server before running this command.
+
+curl -X GET "http://127.0.0.1:8000/djangoapp/get_dealer_reviews/1" \
+  -H "Accept: application/json"
+
+# Example output (illustrative only; run the command to capture the actual response):
+# [
+#   {
+#     "id": 1,
+#     "name": "Example Dealer",
+#     "review": "Great service and helpful staff.",
+#     "purchase": true,
+#     " dealership": 1
+#   }
+# ]
+#
+# Replace 1 with an existing dealer ID.
