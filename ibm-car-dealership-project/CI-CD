@@ -1,0 +1,30 @@
+CI/CD WORKFLOW OUTPUT
+=====================
+
+IMPORTANT: This is an illustrative example of the terminal output format.
+It is NOT a captured successful GitHub Actions run. The workflow must be
+committed to the repository and executed by GitHub Actions to obtain genuine
+evidence.
+
+Example command:
+  gh run watch --exit-status
+
+Example successful output:
+  ✓ Django checks
+    ✓ Set up Python
+    ✓ Install dependencies
+    ✓ Run Django system checks
+
+  ✓ Frontend build
+    ✓ Set up Node.js
+    ✓ Install npm dependencies
+    ✓ Build React application
+
+  ✓ Workflow completed successfully
+
+To obtain the real output:
+1. Push the workflow file to GitHub under .github/workflows/.
+2. Open the repository's Actions tab and wait for the workflow run to finish.
+3. Run: gh run list
+4. Run: gh run watch <RUN_ID> --exit-status
+5. Save the actual terminal output in this file.
