@@ -1,0 +1,29 @@
+# getallcarmakes
+# Retrieve all car makes and their models from the Django application.
+# Start the Django server before running this command.
+
+curl -X GET "http://127.0.0.1:8000/djangoapp/get_cars" \
+  -H "Accept: application/json"
+
+# Example output (illustrative only; run the command to capture the actual response):
+# [
+#   {
+#     "id": 1,
+#     "name": "Toyota",
+#     "models": [
+#       {"id": 1, "name": "Camry"},
+#       {"id": 2, "name": "Corolla"}
+#     ]
+#   },
+#   {
+#     "id": 2,
+#     "name": "Honda",
+#     "models": [
+#       {"id": 3, "name": "Civic"},
+#       {"id": 4, "name": "Accord"}
+#     ]
+#   }
+# ]
+#
+# The endpoint and JSON field names must match the implementation in your
+# running course project. Actual makes and models depend on its database.
