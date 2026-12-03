@@ -1,0 +1,19 @@
+# getdealerbyid
+# Retrieve the details for one dealership by its ID.
+# Start the Django server before running this command.
+
+curl -X GET "http://127.0.0.1:8000/djangoapp/get_dealer/1" \
+  -H "Accept: application/json"
+
+# Example output (illustrative only; run the command to capture the actual response):
+# {
+#   "id": 1,
+#   "city": "Kansas City",
+#   "state": "Kansas",
+#   "address": "123 Main Street",
+#   "zip": "66101",
+#   "phone": "555-0100"
+# }
+#
+# Replace 1 with an existing dealer ID.
+# Actual fields and values depend on your API implementation and database.
